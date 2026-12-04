@@ -16,7 +16,7 @@ Color Color::operator*(double s) const {
 Color operator*(double s, const Color& c) {
   return s * c; 
 } //scaling
-
+Color operator+=(const Color& other); //in-place addition
 static unsigned char toByte(double channel); //clamp the values
 
 
