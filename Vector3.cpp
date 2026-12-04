@@ -91,11 +91,16 @@ Vector projection(const Vector& other) const {
 }
 
 Vector reflection(const Vector& normal) const {
-	
+	Vector reflection;
+	nProj = normal.projection(this);
+	return this - (2 * nProj);
 }
 
 Vector normalize() const {
-	normalVector;
-    double mag = magnitude()
-    double scalar = -1 / mag;
+	newVector;
+	double mag = magnitude();
+	double scalar = 1 / mag;
+	newVector = scalar * this;
+	return newVector;
 }
+
