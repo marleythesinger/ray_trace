@@ -17,6 +17,7 @@ Color operator*(double s, const Color& c) {
   return s * c; 
 } //scaling
 
+static unsigned char toByte(double channel); //clamp the values
 
 
 
