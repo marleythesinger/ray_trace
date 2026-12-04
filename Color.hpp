@@ -1,1 +1,7 @@
-// header file for color subclass
+#pragma once
+class color {
+public: 
+  double r;
+  double g;   
+  double b;
+}
