@@ -1,1 +1,5 @@
-// header file for shape subclass
+#pragma once
+#include "Vector.hpp"
+#include "Color.hpp"
+#include "Ray.hpp"
+
