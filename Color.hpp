@@ -9,6 +9,14 @@ public:
 Color(); //black the absence of color hehe
 Color(double r, double g, double b);
 
+Color Color::operator*(double s) const {
+  return Color(s * r, s * g, s * b);
+} //additive 
+
+Color operator*(double s, const Color& c) {
+  return s * c; 
+} //scaling
+
 
 
 
