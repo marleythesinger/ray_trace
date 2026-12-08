@@ -26,3 +26,42 @@ public:
 Camera camera{Vector(0.5, -1.0, 0.5)}; //viewpoint
 Light light{Vector(0.0, -0.5, 1.0)}; //light
 
+
+//light
+double ambient = 0.2; 
+double specular = 0.5; 
+double specularPower = 8;
+int maxReflection = 6;
+Color background(135, 206, 235)
+
+
+//Finally we can add the shapes we've been working so hard on
+Shape& addSphere(const Vector& center, double radius, const Color& color, double reflectivity);
+Shape& addPlane(const Vector& point, const Vector& normal, const Color& color, double reflectivity); 
+
+template <typename T, typename... Args>
+T& add(Args&&... args) {      //add any kind of shape, constructed in place. 
+   auto shape = std::make_unique<T>(
+      std::forward<Args>(args)...
+   );
+
+   T& ref = *shape; 
+   shapes.push_back(std::move(shape)); 
+   return ref;
+}
+
+const std::vector<std::unique_ptr<Shape>>& getShapes()
+    return shapes; 
+}
+
+Hit closestHit(const Ray* ray) const;
+
+static Scene defaultScene(); 
+
+static Scene loadFromFile(const std::string& path);
+
+private:
+  std::vector<std::unique_ptr<shape>> shapes;
+
+};
+
