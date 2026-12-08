@@ -21,7 +21,7 @@ struct Hit {
 class Scene {
 public: 
     int width = 512;  //dimension of the image
-    int height = 512;
+    int height = 512; 
 
 Camera camera{Vector(0.5, -1.0, 0.5)}; //viewpoint
 Light light{Vector(0.0, -0.5, 1.0)}; //light
