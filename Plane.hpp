@@ -4,12 +4,14 @@
 //The idea is that an infinite flat plane is defined by a point and its normal vector. 
 
 class Plane : public Shape {
-public: 
-  Vector point; 
-  Vector normal;
+	// inherits color and reflectivity
+	private:
+		Vector point; // point on the plane
+		Vector normal; // vector normal to the plane
 
-  Plane(const Vector& point, const Vector& normal, const Color& color, double reflectivity);
+Plane(const Vector& point, const Vector& normal, const Color& color, double reflectivity);
+		
+		Double intersect(const Ray& ray) const override; 
+		Vector normalAt(const Vector& point) const override;
+};
 
-  double intersect(const Ray& ray) const override; 
-  Vector normalAt(const Vector& point) const override; 
-}; 
