@@ -29,5 +29,5 @@ private:
     static constexpr double kEpsilon = 1e-6;
 
     /// ==True, then something blocks the path from 'point' to the light.
-    bool inShadow(const Vector3& point, const Vector3& toLight, double lightDistance) const;
+    bool inShadow(const Vector& point, const Vector& toLight, double lightDistance) const;
 };
