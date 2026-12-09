@@ -73,6 +73,74 @@ void checkReflectivity(double refl, int lineNumber) {
 Scene Scene::loadFromFile(const std::string& path) {
     std::ifstream file(path); 
     if (!file) {
-        throw std::runtime_error("could not open scene file '" + path + "'"):
+        throw std::runtime_error("could not open scene file '" + path + "'");
+    }
+
+     Scene scene;
+    std::string line;
+    int lineNumber = 0;
+
+    while (std::getline(file, line)) {
+        ++lineNumber;  //ignore comments 
+        size_t hash = line.find('#');
+        if (hash != std::string::npos) {
+            line.erase(hash);
+        }
+
+        std::istringstream in(line);
+        std::string keyword;
+        if (!(in >> keyword)) {
+            continue;  
+        }
+
+        if (keyword == "size") {
+            auto v = readNumbers(in, 2, keyword, lineNumber);
+            if (v[0] < 1 || v[1] < 1) {
+                throw std::runtime_error("line " + std::to_string(lineNumber) +
+                                         ": size must be at least 1 x 1");
+            }
+            scene.width = static_cast<int>(v[0]);
+            scene.height = static_cast<int>(v[1]);
+        } else if (keyword == "camera") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.camera.position = Vector3(v[0], v[1], v[2]);
+        } else if (keyword == "light") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.light.position = Vector3(v[0], v[1], v[2]);
+        } else if (keyword == "ambient") {
+            scene.ambient = readNumbers(in, 1, keyword, lineNumber)[0];
+        } else if (keyword == "specular") {
+            scene.specular = readNumbers(in, 1, keyword, lineNumber)[0];
+        } else if (keyword == "specular_power") {
+            scene.specularPower = readNumbers(in, 1, keyword, lineNumber)[0];
+        } else if (keyword == "max_reflections") {
+            scene.maxReflections = static_cast<int>(readNumbers(in, 1, keyword, lineNumber)[0]);
+        } else if (keyword == "background") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.background = Color(v[0], v[1], v[2]);
+        } else if (keyword == "sphere") {
+            //sphere
+            auto v = readNumbers(in, 8, keyword, lineNumber);
+            checkReflectivity(v[7], lineNumber);
+            scene.addSphere(Vector3(v[0], v[1], v[2]), v[3], Color(v[4], v[5], v[6]), v[7]);
+        } else if (keyword == "plane") {
+            // plane
+            auto v = readNumbers(in, 10, keyword, lineNumber);
+            checkReflectivity(v[9], lineNumber);
+            Vector3 normal(v[3], v[4], v[5]);
+            if (normal.magnitude() == 0.0) {
+                throw std::runtime_error("line " + std::to_string(lineNumber) +
+                                         ": plane normal cannot be (0, 0, 0)");
+            }
+            scene.addPlane(Vector3(v[0], v[1], v[2]), normal, Color(v[6], v[7], v[8]), v[9]);
+        } else {
+            throw std::runtime_error("line " + std::to_string(lineNumber) +
+                                     ": unknown keyword '" + keyword + "'");
+        }
+    }
+
+    return scene;
+}
+
     
 
