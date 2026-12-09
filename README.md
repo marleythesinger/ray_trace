@@ -4,7 +4,7 @@ Our ray tracer renders spheres and planes with shadows, shiny highlights and ref
  
 ---
  
-## Step 1: Install the tools (only once)
+## Step 1: Install the tools 
  
 You need **git** and a **C++ compiler**.
  
