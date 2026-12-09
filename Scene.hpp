@@ -12,56 +12,50 @@
 #include "Shape.hpp"
 
 struct Hit {
-  const Shape* shape = nullptr; //if it hits nothing
-  double t = -1.0; //track the time of the hit along the ray
+  const Shape* shape = nullptr;  // if it hits nothing
+  double t = -1.0;               // track the time of the hit along the ray
 
-  bool found() const {return shape != nullptr; }
+  bool found() const { return shape != nullptr; }
 };
 
 class Scene {
-public: 
-    int width = 512;  //dimension of the image
-    int height = 512; 
+public:
+  int width = 512;  // dimension of the image
+  int height = 512;
 
-Camera camera{Vector(0.5, -1.0, 0.5)}; //viewpoint
-Light light{Vector(0.0, -0.5, 1.0)}; //light
+  Camera camera{Vector3(0.5, -1.0, 0.5)};  // viewpoint
+  Light light{Vector3(0.0, -0.5, 1.0)};    // light
 
+  // lighting settings
+  double ambient = 0.2;
+  double specular = 0.5;
+  double specularPower = 8;
+  int maxReflections = 6;
+  Color background{135, 206, 235};
 
-//light
-double ambient = 0.2; 
-double specular = 0.5; 
-double specularPower = 8;
-int maxReflection = 6;
-Color background(135, 206, 235)
+  // Finally we can add the shapes we've been working so hard on
+  Shape& addSphere(const Vector3& center, double radius, const Color& color, double reflectivity);
+  Shape& addPlane(const Vector3& point, const Vector3& normal, const Color& color, double reflectivity);
 
+  template <typename T, typename... Args>
+  T& add(Args&&... args) {  // add any kind of shape, constructed in place.
+    auto shape = std::make_unique<T>(std::forward<Args>(args)...);
 
-//Finally we can add the shapes we've been working so hard on
-Shape& addSphere(const Vector& center, double radius, const Color& color, double reflectivity);
-Shape& addPlane(const Vector& point, const Vector& normal, const Color& color, double reflectivity); 
+    T& ref = *shape;
+    shapes.push_back(std::move(shape));
+    return ref;
+  }
 
-template <typename T, typename... Args>
-T& add(Args&&... args) {      //add any kind of shape, constructed in place. 
-   auto shape = std::make_unique<T>(
-      std::forward<Args>(args)...
-   );
+  const std::vector<std::unique_ptr<Shape>>& getShapes() const {
+    return shapes;
+  }
 
-   T& ref = *shape; 
-   shapes.push_back(std::move(shape)); 
-   return ref;
-}
+  Hit closestHit(const Ray& ray) const;
 
-const std::vector<std::unique_ptr<Shape>>& getShapes()
-    return shapes; 
-}
+  static Scene defaultScene();
 
-Hit closestHit(const Ray* ray) const;
-
-static Scene defaultScene(); 
-
-static Scene loadFromFile(const std::string& path);
+  static Scene loadFromFile(const std::string& path);
 
 private:
-  std::vector<std::unique_ptr<shape>> shapes;
-
+  std::vector<std::unique_ptr<Shape>> shapes;
 };
-
