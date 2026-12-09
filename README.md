@@ -90,9 +90,9 @@ Full list of settings: `docs/SCENE_FORMAT.md`
 2. Add, change or delete shapes, for example:
 
    ```cpp
-   scene.addSphere(Vector3(0.5, 0.6, 0.3), 0.3, Color(255, 165, 0), 0.2);
+   scene.addSphere(Vector(0.5, 0.6, 0.3), 0.3, Color(255, 165, 0), 0.2);
                    // center                  radius  color            reflectivity
-   scene.addPlane(Vector3(0, 0, 0), Vector3(0, 0, 1), Color(200, 200, 200), 0.4);
+   scene.addPlane(Vector(0, 0, 0), Vector(0, 0, 1), Color(200, 200, 200), 0.4);
                  // point             normal            color                 reflectivity
    ```
 
