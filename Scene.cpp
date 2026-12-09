@@ -7,11 +7,11 @@
 #include "Plane.hpp"
 #include "Sphere.hpp"
 
-Shape& Scene::addSphere(const Vector& center, double radius, const Color& color, double reflectivity) {
+Shape& Scene::addSphere(const Vector3& center, double radius, const Color& color, double reflectivity) {
     return add<Sphere>(center, radius, color, reflectivity);
 } //initialize a sphere
 
-Shape& Scene::addPlane(const Vector& point, const Vector& normal, const Color& color, double reflectivity) {
+Shape& Scene::addPlane(const Vector3& point, const Vector3& normal, const Color& color, double reflectivity) {
     return add<Plane>(point, normal, color, reflectivity);
 } //initialize a plane
 
@@ -30,10 +30,10 @@ Hit Scene::closestHit(const Ray& ray) const {
 
 Scene Scene::defaultScene() {
   Scene scene; 
-  scene.addPlane(Vector(0, 0, 0), Vector(0, 0, 1), Color(255, 255, 255), 0.0); 
-  scene.addSphere(Vector(0.25, 0.45, 0.4), 0.4, Color(255, 255, 0), 0.0); 
-  scene.addSphere(Vector(1.0, 1.0, 0.25), 0.25, Color(0, 255, 0), 0.0); 
-  scene.addSphere(Vector(0.8, 0.3, 0.15), 0.15, Color(0, 0, 255(, 0.7);
+  scene.addPlane(Vector3(0, 0, 0), Vector3(0, 0, 1), Color(255, 255, 255), 0.0); 
+  scene.addSphere(Vector3(0.25, 0.45, 0.4), 0.4, Color(255, 0, 0), 0.3); 
+  scene.addSphere(Vector3(1.0, 1.0, 0.25), 0.25, Color(0, 255, 0), 0.0); 
+  scene.addSphere(Vector3(0.8, 0.3, 0.15), 0.15, Color(0, 0, 255), 0.7);
   return scene;
 }
 //we add a white plane, a red sphere, a blue sphere, and a green sphere
@@ -58,16 +58,16 @@ std::vector<double> readNumbers(std::istringstream& in, size_t count,
         throw std::runtime_error(msg.str()); 
     }
     return values; 
-
+}
 
 void checkReflectivity(double refl, int lineNumber) {
-    if (refl < 0.0 || refl > 0.0) {
+    if (refl < 0.0 || refl > 1.0) {
         throw std::runtime_error("line " + std::to_string(lineNumber) + 
                                  ": reflectivity must be between 0 and 1");
     }
 }
-  
-}
+
+}  // namespace
 
 
 Scene Scene::loadFromFile(const std::string& path) {
@@ -103,10 +103,10 @@ Scene Scene::loadFromFile(const std::string& path) {
             scene.height = static_cast<int>(v[1]);
         } else if (keyword == "camera") {
             auto v = readNumbers(in, 3, keyword, lineNumber);
-            scene.camera.position = Vector(v[0], v[1], v[2]);
+            scene.camera.position = Vector3(v[0], v[1], v[2]);
         } else if (keyword == "light") {
             auto v = readNumbers(in, 3, keyword, lineNumber);
-            scene.light.position = Vector(v[0], v[1], v[2]);
+            scene.light.position = Vector3(v[0], v[1], v[2]);
         } else if (keyword == "ambient") {
             scene.ambient = readNumbers(in, 1, keyword, lineNumber)[0];
         } else if (keyword == "specular") {
@@ -122,17 +122,17 @@ Scene Scene::loadFromFile(const std::string& path) {
             //sphere
             auto v = readNumbers(in, 8, keyword, lineNumber);
             checkReflectivity(v[7], lineNumber);
-            scene.addSphere(Vector(v[0], v[1], v[2]), v[3], Color(v[4], v[5], v[6]), v[7]);
+            scene.addSphere(Vector3(v[0], v[1], v[2]), v[3], Color(v[4], v[5], v[6]), v[7]);
         } else if (keyword == "plane") {
             // plane
             auto v = readNumbers(in, 10, keyword, lineNumber);
             checkReflectivity(v[9], lineNumber);
-            Vector normal(v[3], v[4], v[5]);
+            Vector3 normal(v[3], v[4], v[5]);
             if (normal.magnitude() == 0.0) {
                 throw std::runtime_error("line " + std::to_string(lineNumber) +
                                          ": plane normal cannot be (0, 0, 0)");
             }
-            scene.addPlane(Vector(v[0], v[1], v[2]), normal, Color(v[6], v[7], v[8]), v[9]);
+            scene.addPlane(Vector3(v[0], v[1], v[2]), normal, Color(v[6], v[7], v[8]), v[9]);
         } else {
             throw std::runtime_error("line " + std::to_string(lineNumber) +
                                      ": unknown keyword '" + keyword + "'");
@@ -141,6 +141,4 @@ Scene Scene::loadFromFile(const std::string& path) {
 
     return scene;
 }
-
-    
 
