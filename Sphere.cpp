@@ -20,11 +20,9 @@ double Sphere::intersect(Ray ray) {
 	double root = std::sqrt(discriminant); 
 	double t1 = (-B + sqrt(disc)) / (2.0 * A);
 	double t2 = (-B - sqrt(disc)) / (2.0 * A);
-	if (t1 > 0.0) {
-		return t1;
-	} else if (t2 > 0.0) {
+	if (t2 > 0.0) {
 		return t2;
 	} else {
-		return -1.0;
+		return t1;
 	}
 }
