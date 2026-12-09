@@ -5,8 +5,8 @@
 
 class Shape {
 public: 
-  Color color:
-  double reeflectivity; 
+  Color color;
+  double reflectivity; 
 
   Shape(const Color& color, double reflectivity)
       : color(color), reflectivity(reflectivity) {} //for all shapes
