@@ -10,8 +10,6 @@ public:
 	
 	Vector();
 	Vector(double x, double y, double z);
-	Vector(Vector& vector);
-};
 
 Vector operator+(const Vector& other) const; //Addition component-wise
 Vector operator-(const Vector& other) const; //Subtraction component-wise
@@ -24,7 +22,7 @@ double magnitude() const; //magnitude
 Vector projection(const Vector& other) const; //projection
 Vector reflection(const Vector& normal) const; //reflection 
 Vector normalize() const; //normalize 
+};
 
-
-
+Vector operator*(double s, const Vector& v);
 
