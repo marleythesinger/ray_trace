@@ -25,4 +25,9 @@ double Sphere::intersect(Ray ray) {
 	} else {
 		return t1;
 	}
+	return -1.0; //both hits are behind the start of the ray
+}
+
+Vector sphere::normalAt(const Vector& point) const {
+	return (point - center).normalized():
 }
