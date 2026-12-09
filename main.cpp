@@ -12,9 +12,9 @@ Scene buildCustomScene() {
     Scene scene;
 
 
-    scene.addPlane(Vector3(0, 0, 0), Vector3(0, 0, 1), Color(200, 200, 200), 0.4);
-    scene.addSphere(Vector3(0.5, 0.6, 0.3), 0.3, Color(255, 165, 0), 0.2);
-    scene.addSphere(Vector3(0.1, 0.4, 0.12), 0.12, Color(128, 0, 255), 0.0);
+    scene.addPlane(Vector(0, 0, 0), Vector(0, 0, 1), Color(200, 200, 200), 0.4);
+    scene.addSphere(Vector(0.5, 0.6, 0.3), 0.3, Color(255, 165, 0), 0.2);
+    scene.addSphere(Vector(0.1, 0.4, 0.12), 0.12, Color(128, 0, 255), 0.0);
 
     return scene;
 }
