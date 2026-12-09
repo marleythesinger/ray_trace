@@ -34,7 +34,7 @@ c++ --version
  
 ## Step 2: Download and build the ray tracer
 
-Always start from a **fresh copy** of the project. The build compiles every `.cpp` file in the folder, so an old or edited copy with extra files in it can fail to build.
+Start with a fresh project:
 
 ```bash
 cd ~/Desktop
