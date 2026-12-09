@@ -2,15 +2,15 @@
 #include "Sphere.hpp"
 #include <cmath>
 
-Sphere::Sphere(const Vector3& center, double radius, const Color& color, double reflectivity)
+Sphere::Sphere(const Vector& center, double radius, const Color& color, double reflectivity)
     : Shape(color, reflectivity), center(center), radius(radius) {}
 
 double Sphere::intersect(const Ray& ray) const {
-  const Vector3& s = ray.origin;
-  const Vector3& d = ray.direction;
-  const Vector3& c = center;
+  const Vector& s = ray.origin;
+  const Vector& d = ray.direction;
+  const Vector& c = center;
   double r = radius;
-  Vector3 sc = s - c;
+  Vector sc = s - c;
   double A = d.dot(d);
   double B = 2.0 * d.dot(sc);
   double C = sc.dot(sc) - (r * r);
@@ -30,6 +30,6 @@ double Sphere::intersect(const Ray& ray) const {
   return -1.0;  // both hits are behind the start of the ray
 }
 
-Vector3 Sphere::normalAt(const Vector3& point) const {
+Vector Sphere::normalAt(const Vector& point) const {
   return (point - center).normalize();
 }
