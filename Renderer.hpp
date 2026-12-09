@@ -3,9 +3,9 @@
 #include <string>
 #include <vector>
 
-#include "Color.h"
-#include "Ray.h"
-#include "Scene.h"
+#include "Color.hpp"
+#include "Ray.hpp"
+#include "Scene.hpp"
 
 
 class Renderer {
