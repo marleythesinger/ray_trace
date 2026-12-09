@@ -2,7 +2,6 @@
 
 Our ray tracer renders spheres and planes with shadows, shiny highlights and reflections, and saves the picture as a `.ppm` image.
 
-**Tip:** every gray box with Terminal commands can be copied. Paste one box at a time, press Return, and wait for it to finish before the next one.
 
 ---
 
@@ -39,7 +38,7 @@ c++ --version
 
 ## Step 2: Download and build the ray tracer
 
-Always start from a **fresh copy** of the project. The build compiles every `.cpp` file in the folder, so an old or edited copy with extra files in it can fail to build.
+Start from a **fresh copy** of the project. 
 
 Go to your Desktop:
 
@@ -299,8 +298,6 @@ Show the help message:
 ```bash
 xcode-select --install
 ```
-
-**Errors from files like `scratch_paper.cpp`, or a `main.cpp` that looks different from GitHub's**: you're in an old copy of the project. Go back to Step 2 and make a fresh copy.
 
 **`./build/raytracer: No such file or directory`**: the build didn't finish, or you're in the wrong folder. Check where you are; the result should end in `ray_trace_fresh`:
 
