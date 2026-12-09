@@ -1,5 +1,6 @@
 #pragma once
 #include "Vector.hpp"
+#include "Ray.hpp" 
 
 class Camera {
 public: 
