@@ -19,7 +19,7 @@ std::vector<Color> Renderer::render() const {
     return pixels;
 }
 
-bool Renderer::inShadow(const Vector3& point, const Vector3& toLight, double lightDistance) const {
+bool Renderer::inShadow(const Vector& point, const Vector& toLight, double lightDistance) const {
     Ray shadowRay(point + kEpsilon * toLight, toLight);
     Hit blocker = scene.closestHit(shadowRay);
     //objects between the point that are blocking the light gives a shadow 
@@ -33,20 +33,20 @@ Color Renderer::trace(const Ray& ray, int depth) const {
     }
 
     const Shape& o = *hit.shape;
-    const Vector3& d = ray.direction;
-    Vector3 i = ray.at(hit.t);
+    const Vector& d = ray.direction;
+    Vector i = ray.at(hit.t);
 
     // Normal at the hit point, flipped if needed so it faces the incoming ray
     // so that the plane is lit from both sides 
-    Vector3 n = o.normalAt(i);
+    Vector n = o.normalAt(i);
     if (n.dot(d) > 0.0) {
         n = -n;
     }
 
     double refl = o.reflectivity;
-    Vector3 toLightFull = scene.light.position - i;
+    Vector toLightFull = scene.light.position - i;
     double lightDistance = toLightFull.magnitude();
-    Vector3 lt = toLightFull.normalized();
+    Vector lt = toLightFull.normalized();
 
     double a = scene.ambient * (1.0 - refl);
     Color result = a * o.color;
