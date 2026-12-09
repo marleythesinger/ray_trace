@@ -2,7 +2,7 @@
 #include <cmath>
 
 Plane::Plane(const Vector& point, const Vector& normal, const Color& color, double reflectivity)
-	: Shape(color, reflectivity), point(point), normal(normal.normalized())
+	: Shape(color, reflectivity), point(point), normal(normal.normalize())
 
 double Plane::intersect(const Ray& ray) const { 
 	double denominator = ray.direction.dot(normal);
