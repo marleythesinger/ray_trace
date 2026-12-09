@@ -1,4 +1,4 @@
-#incude "Ray.hpp"
+#include "Ray.hpp"
 
 Ray::Ray(const Vector& origin, const Vector& direction)
     : origin(origin), direction(direction) {}
