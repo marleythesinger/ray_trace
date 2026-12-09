@@ -1,23 +1,21 @@
 #pragma once
+
 class Color {
-public: 
+public:
   double r;
-  double g;   
+  double g;
   double b;
-}
 
-Color(); //black the absence of color hehe
-Color(double r, double g, double b);
+  Color();                                  // black, the absence of color hehe
+  Color(double r, double g, double b);
 
-Color Color::operator*(double s) const {
-  return Color(s * r, s * g, s * b);
-} //additive 
+  Color operator+(const Color& other) const;  // additive light
+  Color& operator+=(const Color& other);      // in-place addition
+  Color operator*(double s) const;            // scaling
 
-Color operator*(double s, const Color& c) {
-  return s * c; 
-} //scaling
-Color operator+=(const Color& other); //in-place addition
-static unsigned char toByte(double channel); //clamp the values
+  static unsigned char toByte(double channel);  // clamp the values to 0-255
+};
 
+Color operator*(double s, const Color& c);  // scaling with the number on the left
 
 
