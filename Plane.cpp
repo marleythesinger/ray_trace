@@ -13,6 +13,6 @@ double Plane::intersect(const Ray& ray) const {
   return t > 0.0 ? t : -1.0;
 }
 
-Vector3 Plane::normalAt(const Vector& /*point*/) const {
+Vector Plane::normalAt(const Vector& /*point*/) const {
   return normal;
 }
