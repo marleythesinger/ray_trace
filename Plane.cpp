@@ -1,5 +1,5 @@
-#include <cmath>
 #include “Plane.hpp”
+#include <cmath>
 
 Plane::Plane(const Vector& point, const Vector& normal, const Color& color, double reflectivity)
 	: Shape(color, reflectivity), point(point), normal(normal.normalized())
@@ -11,4 +11,8 @@ double Plane::intersect(const Ray& ray) const {
     }
 	double t = (point - ray.origin).dot(normal) / denominator;
     return t > 0.0 ? t : -1.0;
+}
+
+Vector Plane::normalAT(const Vector& /*point*/) const {
+	return normal;
 }
