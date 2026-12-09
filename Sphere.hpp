@@ -5,11 +5,11 @@
 class Sphere : public Shape {
   // inherits color and reflectivity
 public:
-  Vector3 center;
+  Vector center;
   double radius;
 
   Sphere(const Vector3& center, double radius, const Color& color, double reflectivity);
 
   double intersect(const Ray& ray) const override;
-  Vector3 normalAt(const Vector3& point) const override;
+  Vector normalAt(const Vector& point) const override;
 };
