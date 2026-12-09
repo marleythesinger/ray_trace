@@ -45,14 +45,7 @@ mkdir -p build
 c++ -std=c++17 -O2 *.cpp -o build/raytracer
 ```
 
-What each line does:
-- `cd ~/Desktop`: puts the project on your Desktop so it's easy to find.
-- `rm -rf ray_trace_fresh`: deletes an old `ray_trace_fresh` folder if you made one before. **Anything inside it is lost**, so don't keep your own work in that folder.
-- `git clone ... ray_trace_fresh`: downloads a clean copy into a new folder called `ray_trace_fresh`.
-- `cd ray_trace_fresh`: moves into it. **Run every command below from inside this folder.**
-- The last two lines compile every `.cpp` file into one program, `build/raytracer`. It takes a few seconds and prints nothing if it worked.
-
-To check you have a clean copy, run `ls *.cpp`. You should see exactly these 9 files: `Camera.cpp Color.cpp Plane.cpp Ray.cpp Renderer.cpp Scene.cpp Sphere.cpp Vector.cpp main.cpp`.
+To check, run `ls *.cpp`. You should see exactly these 9 files: `Camera.cpp Color.cpp Plane.cpp Ray.cpp Renderer.cpp Scene.cpp Sphere.cpp Vector.cpp main.cpp`.
 
 ---
 
@@ -182,6 +175,5 @@ Note that changes to `main.cpp` need rebuilding, and scene files do not.
 ## Troubleshooting
  
 - **`c++: command not found`** or **`xcrun: error: invalid active developer path`** (Mac): run `xcode-select --install` again.
-- **Errors from files like `scratch_paper.cpp`, or a `main.cpp` that looks different from GitHub's**: you're in an old copy of the project. Go back to Step 2 and make a fresh copy.
 - **`./build/raytracer: No such file or directory`**: the build step didn't finish. Run `mkdir -p build` and the `c++ ...` line again, from inside the `ray_trace_fresh` folder.
 - **`could not open scene file`**: check the file name and that you're in the `ray_trace_fresh` folder (`pwd` shows where you are).
