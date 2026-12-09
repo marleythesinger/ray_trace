@@ -36,7 +36,7 @@ Vector Vector::operator-() const {
 	return newVector;
 } //negate 
 
-Vector3 operator*(double s, const Vector3& v) {  // s * v
+Vector operator*(double s, const Vector& v) {  // s * v
   return v * s;
 }
 
