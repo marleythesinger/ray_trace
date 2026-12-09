@@ -1,6 +1,97 @@
-#incliude <iostream>
+#include <chrono>
+#include <exception>
+#include <iostream>
+#include <string>
 
-int main() {
-	std::cout << "Goodbye World!"
-	return 0
+#include "Plane.hpp"
+#include "Renderer.hpp"
+#include "Scene.hpp"
+#include "Sphere.hpp"
+
+Scene buildCustomScene() {
+    Scene scene;
+
+
+    scene.addPlane(Vector3(0, 0, 0), Vector3(0, 0, 1), Color(200, 200, 200), 0.4);
+    scene.addSphere(Vector3(0.5, 0.6, 0.3), 0.3, Color(255, 165, 0), 0.2);
+    scene.addSphere(Vector3(0.1, 0.4, 0.12), 0.12, Color(128, 0, 255), 0.0);
+
+    return scene;
+}
+
+namespace {
+
+void printUsage(const char* program) {
+    std::cout
+        << "Usage:\n"
+        << "  " << program << "                    render the ready-to-render scene\n"
+        << "  " << program << " SCENE_FILE         render a scene file (see docs/SCENE_FORMAT.md)\n"
+        << "  " << program << " --custom           render buildCustomScene() from src/main.cpp\n"
+        << "\nOptions:\n"
+        << "  -o, --output FILE   output image (default: output.ppm)\n"
+        << "  -h, --help          show this message\n";
+}
+
+}  // namespace
+
+int main(int argc, char* argv[]) {
+    std::string sceneFile;
+    std::string outputFile = "output.ppm";
+    bool useCustom = false;
+
+    for (int k = 1; k < argc; ++k) {
+        std::string arg = argv[k];
+        if (arg == "-h" || arg == "--help") {
+            printUsage(argv[0]);
+            return 0;
+        } else if (arg == "-o" || arg == "--output") {
+            if (k + 1 >= argc) {
+                std::cerr << "Error: " << arg << " needs a file name\n";
+                return 1;
+            }
+            outputFile = argv[++k];
+        } else if (arg == "--custom") {
+            useCustom = true;
+        } else if (!arg.empty() && arg[0] == '-') {
+            std::cerr << "Error: unknown option '" << arg << "'\n\n";
+            printUsage(argv[0]);
+            return 1;
+        } else if (sceneFile.empty()) {
+            sceneFile = arg;
+        } else {
+            std::cerr << "Error: only one scene file can be given\n";
+            return 1;
+        }
+    }
+
+    try {
+        Scene scene;
+        std::string description;
+        if (useCustom) {
+            scene = buildCustomScene();
+            description = "custom scene from main.cpp";
+        } else if (!sceneFile.empty()) {
+            scene = Scene::loadFromFile(sceneFile);
+            description = "scene file " + sceneFile;
+        } else {
+            scene = Scene::defaultScene();
+            description = "ready-to-render scene";
+        }
+
+        std::cout << "Rendering " << description << " (" << scene.width << "x" << scene.height
+                  << ", " << scene.getShapes().size() << " shapes)...\n";
+
+        auto start = std::chrono::steady_clock::now();
+        Renderer renderer(scene);
+        auto pixels = renderer.render();
+        Renderer::writePPM(outputFile, pixels, scene.width, scene.height);
+        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                      std::chrono::steady_clock::now() - start).count();
+
+        std::cout << "Saved " << outputFile << " in " << ms << " ms\n";
+    } catch (const std::exception& e) {
+        std::cerr << "Error: " << e.what() << "\n";
+        return 1;
+    }
+    return 0;
 }
