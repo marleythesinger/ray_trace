@@ -13,8 +13,8 @@ public:
 	Vector(Vector& vector);
 };
 
-Vector operator+(const Vector3& other) const; //Addition component-wise
-Vector operator-(const Vector3& other) const; //Subtraction component-wise
+Vector operator+(const Vector& other) const; //Addition component-wise
+Vector operator-(const Vector& other) const; //Subtraction component-wise
 Vector operator-() const; //Negation 
 Vector operator*(double s) const; //scalar multiplication component-wise
 Vector operator/(double s) const; //Dividing by a constant
