@@ -46,7 +46,7 @@ Color Renderer::trace(const Ray& ray, int depth) const {
     double refl = o.reflectivity;
     Vector toLightFull = scene.light.position - i;
     double lightDistance = toLightFull.magnitude();
-    Vector lt = toLightFull.normalized();
+    Vector lt = toLightFull.normalize();
 
     double a = scene.ambient * (1.0 - refl);
     Color result = a * o.color;
@@ -58,13 +58,13 @@ Color Renderer::trace(const Ray& ray, int depth) const {
     if (!shadowed) {
         result += (1.0 - a) * (1.0 - refl) * std::max(0.0, n.dot(lt)) * o.color;
 
-        Vector3 h = (lt + (1.0 / d.magnitude()) * (-d)).normalized();
+        Vector3 h = (lt + (1.0 / d.magnitude()) * (-d)).normalize();
         double strength = std::pow(std::max(0.0, h.dot(n)), scene.specularPower);
         result += scene.specular * strength * Color(255, 255, 255);
     }
 
     if (refl > 0.0 && depth < scene.maxReflections) {
-        Vector3 reflectedDir = d.reflect(n).normalized();
+        Vector3 reflectedDir = d.reflection(n).normalize();
         Ray reflected(i + kEpsilon * reflectedDir, reflectedDir);
         Color c = trace(reflected, depth + 1);
         result += (1.0 - a) * refl * c;
