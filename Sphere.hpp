@@ -8,7 +8,7 @@ public:
   Vector center;
   double radius;
 
-  Sphere(const Vector3& center, double radius, const Color& color, double reflectivity);
+  Sphere(const Vector& center, double radius, const Color& color, double reflectivity);
 
   double intersect(const Ray& ray) const override;
   Vector normalAt(const Vector& point) const override;
