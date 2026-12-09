@@ -1,29 +1,33 @@
 // Color: we will use RGB colors, which are defined by 3 values r, g, and b, which tell us the intensity of red, green, and blue, respectively, of a pixel. Each value can take values in [0, 255]. We represent colors by a tuple of the 3 values, (r, g, b).
 
-#include "Vector.hpp"
+#include "Color.hpp"
 
+#include <algorithm>
 #include <cmath>
-#include <ostream>
 
 Color::Color() : r(0.0), g(0.0), b(0.0) {}
-Color::Color(double r, double g, double b): r(r), g(g), b(b) {}
+Color::Color(double r, double g, double b) : r(r), g(g), b(b) {}
 
-Color operator*(double s) const {
-	Color newColor;
-	newColor.r = r * s;
-	newColor.g = g * s;
-	newColor.b = b * s;
-	return newColor;
+Color Color::operator*(double s) const {
+  return Color(r * s, g * s, b * s);
 }
 
-Color Color: operator/(double s) const {
-return Color(r / s, g / s, b / s); // Dividing
+Color Color::operator+(const Color& other) const {
+  return Color(r + other.r, g + other.g, b + other.b);
 }
 
-Color operator+(const Color& other) const {
-	Color newColor;
-	newColor.r = r + other.r;
-	newColor.g = g + other.g;
-	newColor.b = b + other.b;
-	return newColor;
+Color& Color::operator+=(const Color& other) {
+  r += other.r;
+  g += other.g;
+  b += other.b;
+  return *this;
+}
+
+unsigned char Color::toByte(double channel) {
+  double clamped = std::clamp(channel, 0.0, 255.0);
+  return static_cast<unsigned char>(std::lround(clamped));
+}
+
+Color operator*(double s, const Color& c) {
+  return c * s;
 }
