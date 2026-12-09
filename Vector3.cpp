@@ -22,7 +22,7 @@ Vector Vector::operator*(double s) const {  //Scaling
   return Vector(s * x, s * y, s * z):
 }
 
-Vector Vector: operator/(double s) const { //Dividing
+Vector Vector::operator/(double s) const { //Dividing
   return Vector(x / s, y / s, z / s); 
 }
 
@@ -37,12 +37,12 @@ Vector operator-() const {
 } //negate 
 
 
-double dot(const Vector& other) const {
+double Vector::dot(const Vector& other) const {
 	double product = (x * other.x) + (y * other.y) + (z * other.z);
 	return product;
 }
 
-double magnitude() const {
+double Vector::magnitude() const {
 	return std::sqrt(dot(*this)); 
 
 	product = dot(this);
@@ -50,7 +50,7 @@ double magnitude() const {
 	return magnitude;
 }
 
-Vector projection(const Vector& other) const {
+Vector Vector::projection(const Vector& other) const {
     Vector newVector;
     double numerator = dot(other);
     double denominator = other.dot(other);
@@ -59,13 +59,13 @@ Vector projection(const Vector& other) const {
     return newVector;
 }
 
-Vector reflection(const Vector& normal) const {
+Vector Vector::reflection(const Vector& normal) const {
 	Vector reflection;
 	nProj = normal.projection(this);
 	return this - (2 * nProj);
 }
 
-Vector normalize() const {
+Vector Vector::normalize() const {
 	newVector;
 	double mag = magnitude();
 	double scalar = 1 / mag;
