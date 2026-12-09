@@ -29,5 +29,5 @@ double Sphere::intersect(Ray ray) {
 }
 
 Vector sphere::normalAt(const Vector& point) const {
-	return (point - center).normalized():
+	return (point - center).normalize():
 }
