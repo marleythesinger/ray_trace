@@ -25,7 +25,7 @@ void printUsage(const char* program) {
     std::cout
         << "Usage:\n"
         << "  " << program << "                    render the ready-to-render scene\n"
-        << "  " << program << " SCENE_FILE         render a scene file (see docs/SCENE_FORMAT.md)\n"
+        << "  " << program << " SCENE_FILE         render a scene file (see README.md)\n"
         << "  " << program << " --custom           render buildCustomScene() from main.cpp\n"
         << "\nOptions:\n"
         << "  -o, --output FILE   output image (default: output.ppm)\n"
