@@ -23,8 +23,8 @@ public:
   int width = 512;  // dimension of the image
   int height = 512;
 
-  Camera camera{Vector3(0.5, -1.0, 0.5)};  // viewpoint
-  Light light{Vector3(0.0, -0.5, 1.0)};    // light
+  Camera camera{Vector(0.5, -1.0, 0.5)};  // viewpoint
+  Light light{Vector(0.0, -0.5, 1.0)};    // light
 
   // lighting settings
   double ambient = 0.2;
@@ -34,8 +34,8 @@ public:
   Color background{135, 206, 235};
 
   // Finally we can add the shapes we've been working so hard on
-  Shape& addSphere(const Vector3& center, double radius, const Color& color, double reflectivity);
-  Shape& addPlane(const Vector3& point, const Vector3& normal, const Color& color, double reflectivity);
+  Shape& addSphere(const Vector& center, double radius, const Color& color, double reflectivity);
+  Shape& addPlane(const Vector& point, const Vector& normal, const Color& color, double reflectivity);
 
   template <typename T, typename... Args>
   T& add(Args&&... args) {  // add any kind of shape, constructed in place.
