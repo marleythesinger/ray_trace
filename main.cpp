@@ -17,7 +17,6 @@ Scene buildCustomScene() {
     scene.addPlane(Vector(0, 0, 0), Vector(0, 0, 1), Color(200, 200, 200), 0.4);
     scene.addSphere(Vector(0.5, 0.6, 0.3), 0.3, Color(255, 165, 0), 0.2);
     scene.addSphere(Vector(0.1, 0.4, 0.12), 0.12, Color(128, 0, 255), 0.0);
-
     return scene;
 }
 
@@ -90,7 +89,7 @@ int main(int argc, char* argv[]) {
 			int currFrame;
 			auto start = std::chrono::steady_clock::now();
 			for (currFrame = 0; currFrame < 27; currFrame++){
-				scene.camera.position = Vector(camera1.x, camera1.y + (0.03 * currFrame), camera1.z + (0.001 * currFrame));
+				scene.camera.position = Vector(camera1.x, camera1.y, camera1.z + (0.015 * currFrame));
 	
 				Renderer renderer(scene);
 				auto pixels = renderer.render();
