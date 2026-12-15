@@ -33,6 +33,10 @@ void printUsage(const char* program) {
         << "  -o, --output FILE   output image (default: output.ppm)\n"
         << "  --spooky            render in the spooky alternate reality\n"
         << "  --christmas         render with Christmas lighting\n"
+        << "  --birthday          render with birthday party lighting\n"
+        << "  --newyear           render with New Year's Eve lighting\n"
+        << "  --chinesenewyear    render with Chinese New Year lantern lighting\n"
+        << "  --valentine         render as a Valentine's Day sunset\n"
         << "  -h, --help          show this message\n";
 }
  
@@ -44,6 +48,10 @@ int main(int argc, char* argv[]) {
     bool useCustom = false;
     bool useSpooky = false;
     bool useChristmas = false;
+    bool useBirthday = false;
+    bool useNewYear = false;
+    bool useChineseNewYear = false;
+    bool useValentine = false;
  
     for (int k = 1; k < argc; ++k) {
         std::string arg = argv[k];
@@ -62,6 +70,14 @@ int main(int argc, char* argv[]) {
             useSpooky = true;
         } else if (arg == "--christmas") {
             useChristmas = true;
+        } else if (arg == "--birthday") {
+            useBirthday = true;
+        } else if (arg == "--newyear") {
+            useNewYear = true;
+        } else if (arg == "--chinesenewyear") {
+            useChineseNewYear = true;
+        } else if (arg == "--valentine") {
+            useValentine = true;
         } else if (!arg.empty() && arg[0] == '-') {
             std::cerr << "Error: unknown option '" << arg << "'\n\n";
             printUsage(argv[0]);
@@ -96,6 +112,18 @@ int main(int argc, char* argv[]) {
         }
         if (useChristmas) {
             scene.christmas = true;
+        }
+        if (useBirthday) {
+            scene.birthday = true;
+        }
+        if (useNewYear) {
+            scene.newyear = true;
+        }
+        if (useChineseNewYear) {
+            scene.chineseNewYear = true;
+        }
+        if (useValentine) {
+            scene.valentine = true;
         }
  
         std::cout << "Rendering " << description << " (" << scene.width << "x" << scene.height
@@ -139,3 +167,4 @@ int main(int argc, char* argv[]) {
     }
     return 0;
 }
+
