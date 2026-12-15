@@ -32,6 +32,7 @@ void printUsage(const char* program) {
         << "\nOptions:\n"
         << "  -o, --output FILE   output image (default: output.ppm)\n"
         << "  --spooky            render in the spooky alternate reality\n"
+        << "  --christmas         render with Christmas lighting\n"
         << "  -h, --help          show this message\n";
 }
  
@@ -42,6 +43,7 @@ int main(int argc, char* argv[]) {
     std::string outputFile = "output.ppm";
     bool useCustom = false;
     bool useSpooky = false;
+    bool useChristmas = false;
  
     for (int k = 1; k < argc; ++k) {
         std::string arg = argv[k];
@@ -58,6 +60,8 @@ int main(int argc, char* argv[]) {
             useCustom = true;
         } else if (arg == "--spooky") {
             useSpooky = true;
+        } else if (arg == "--christmas") {
+            useChristmas = true;
         } else if (!arg.empty() && arg[0] == '-') {
             std::cerr << "Error: unknown option '" << arg << "'\n\n";
             printUsage(argv[0]);
@@ -89,6 +93,9 @@ int main(int argc, char* argv[]) {
  
         if (useSpooky) {
             scene.spooky = true;
+        }
+        if (useChristmas) {
+            scene.christmas = true;
         }
  
         std::cout << "Rendering " << description << " (" << scene.width << "x" << scene.height
