@@ -126,6 +126,91 @@ Scene Scene::loadFromFile(const std::string& path) {
             } else {
                 scene.spooky = true;
             }
+        } else if (keyword == "christmas") {
+            // "christmas" turns on Christmas mode,  "christmas 0" turns it off
+            std::string rest;
+            if (in >> rest) {
+                scene.christmas = (rest != "0");
+            } else {
+                scene.christmas = true;
+            }
+        } else if (keyword == "birthday") {
+            // "birthday" turns on Birthday mode,  "birthday 0" turns it off
+            std::string rest;
+            if (in >> rest) {
+                scene.birthday = (rest != "0");
+            } else {
+                scene.birthday = true;
+            }
+        } else if (keyword == "newyear") {
+            // "newyear" turns on New Year's mode,  "newyear 0" turns it off
+            std::string rest;
+            if (in >> rest) {
+                scene.newyear = (rest != "0");
+            } else {
+                scene.newyear = true;
+            }
+        } else if (keyword == "chinesenewyear") {
+            // "chinesenewyear" turns on Chinese New Year mode,  "chinesenewyear 0" turns it off
+            std::string rest;
+            if (in >> rest) {
+                scene.chineseNewYear = (rest != "0");
+            } else {
+                scene.chineseNewYear = true;
+            }
+        } else if (keyword == "valentine") {
+            // "valentine" turns on Valentine's mode, "valentine 0" turns it off
+            std::string rest;
+            if (in >> rest) {
+                scene.valentine = (rest != "0");
+            } else {
+                scene.valentine = true;
+            }
+        } else if (keyword == "valentine_sky") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.valentineSky = Color(v[0], v[1], v[2]);
+        } else if (keyword == "valentine_sunset") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.valentineSunset = Color(v[0], v[1], v[2]);
+        } else if (keyword == "valentine_heart") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.valentineHeart = Color(v[0], v[1], v[2]);
+        } else if (keyword == "cny_sky") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.cnySky = Color(v[0], v[1], v[2]);
+        } else if (keyword == "cny_red") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.cnyRed = Color(v[0], v[1], v[2]);
+        } else if (keyword == "cny_gold") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.cnyGold = Color(v[0], v[1], v[2]);
+        } else if (keyword == "newyear_sky") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.newyearSky = Color(v[0], v[1], v[2]);
+        } else if (keyword == "newyear_gold") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.newyearGold = Color(v[0], v[1], v[2]);
+        } else if (keyword == "newyear_firework") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.newyearFirework = Color(v[0], v[1], v[2]);
+        } else if (keyword == "birthday_sky") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.birthdaySky = Color(v[0], v[1], v[2]);
+        } else if (keyword == "birthday_shadow") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.birthdayShadow = Color(v[0], v[1], v[2]);
+        } else if (keyword == "birthday_frosting") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.birthdayFrosting = Color(v[0], v[1], v[2]);
+        } else if (keyword == "christmas_sky") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.christmasSky = Color(v[0], v[1], v[2]);
+        } else if (keyword == "christmas_red") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.christmasRed = Color(v[0], v[1], v[2]);
+        } else if (keyword == "christmas_green") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.christmasGreen = Color(v[0], v[1], v[2]);
         } else if (keyword == "spooky_shadow") {
             auto v = readNumbers(in, 3, keyword, lineNumber);
             scene.spookyShadow = Color(v[0], v[1], v[2]);
