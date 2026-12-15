@@ -33,6 +33,12 @@ public:
   int maxReflections = 6;
   Color background{135, 206, 235};
 
+  // Spooky alternate reality
+  bool spooky = false;
+  Color spookyShadow{166, 73, 5};  // color that shadows glow in spooky mode
+  Color spookySky{15, 5, 25};      // night sky and fog color in spooky mode
+  Color spookyEdge{36, 8, 66};     // ghost outline color in spooky mode
+
   // Finally we can add the shapes we've been working so hard on
   Shape& addSphere(const Vector& center, double radius, const Color& color, double reflectivity);
   Shape& addPlane(const Vector& point, const Vector& normal, const Color& color, double reflectivity);
