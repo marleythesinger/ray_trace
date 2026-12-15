@@ -119,7 +119,7 @@ Scene Scene::loadFromFile(const std::string& path) {
             auto v = readNumbers(in, 3, keyword, lineNumber);
             scene.background = Color(v[0], v[1], v[2]);
         } else if (keyword == "spooky") {
-            // "spooky" alone turns it on; "spooky 0" / "spooky 1" also work
+            // "spooky" turns on Spooky mode
             std::string rest;
             if (in >> rest) {
                 scene.spooky = (rest != "0");
