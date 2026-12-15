@@ -1,6 +1,7 @@
 
 #include <chrono>
 #include <exception>
+#include <cstdio>
 #include <cstdlib>
 #include <iostream>
 #include <string>
@@ -30,7 +31,8 @@ void printUsage(const char* program) {
         << "  " << program << " SCENE_FILE         render a scene file (see README.md)\n"
         << "  " << program << " --custom           render buildCustomScene() from main.cpp\n"
         << "\nOptions:\n"
-        << "  -o, --output FILE   output image (default: output.ppm)\n"
+        << "  -o, --output FILE   output image (default: output.ppm; with --gif, a name ending in .gif)\n"
+        << "  --gif               make an animated GIF (needs ffmpeg) instead of one picture\n"
         << "  --spooky            render in the spooky alternate reality\n"
         << "  --christmas         render with Christmas lighting\n"
         << "  --birthday          render with birthday party lighting\n"
@@ -52,6 +54,8 @@ int main(int argc, char* argv[]) {
     bool useNewYear = false;
     bool useChineseNewYear = false;
     bool useValentine = false;
+    bool makeGif = false;
+    bool outputGiven = false;
  
     for (int k = 1; k < argc; ++k) {
         std::string arg = argv[k];
@@ -64,6 +68,9 @@ int main(int argc, char* argv[]) {
                 return 1;
             }
             outputFile = argv[++k];
+            outputGiven = true;
+        } else if (arg == "--gif") {
+            makeGif = true;
         } else if (arg == "--custom") {
             useCustom = true;
         } else if (arg == "--spooky") {
@@ -92,9 +99,6 @@ int main(int argc, char* argv[]) {
  
     try {
     	Scene scene;
-    	std::string gif;
-    	std::cout << "Type 'gif' if you want a gif: ";
-    	std::cin >> gif;
     	std::string description;
         if (useCustom) {
             scene = buildCustomScene();
@@ -128,7 +132,14 @@ int main(int argc, char* argv[]) {
  
         std::cout << "Rendering " << description << " (" << scene.width << "x" << scene.height
                   << ", " << scene.getShapes().size() << " shapes)...\n";
-    	if (gif == "gif") {
+    	if (makeGif) {
+    		// Check that ffmpeg is installed before spending time on the frames.
+    		if (std::system("ffmpeg -version > /dev/null 2>&1") != 0) {
+    			std::cerr << "Error: making a GIF needs ffmpeg, which isn't installed.\n"
+    			          << "  Mac:   brew install ffmpeg\n"
+    			          << "  Linux: sudo apt install -y ffmpeg\n";
+    			return 1;
+    		}
     		const Vector camera1 = scene.camera.position; // og camera position
 			int currFrame;
 			auto start = std::chrono::steady_clock::now();
@@ -145,12 +156,34 @@ int main(int argc, char* argv[]) {
 			auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                       std::chrono::steady_clock::now() - start).count();
 			std::cout << "Saved 27 frames in " << ms << "ms\n";
-			std::system("ffmpeg -framerate 9 -i frame-%d.ppm -vf \"palettegen\" palette.png");
-        	std::system("ffmpeg -framerate 9 -i frame-%d.ppm -i palette.png -lavfi \"paletteuse\" output.gif"); // should run commands in terminal
+
+			// The GIF's name
+			std::string gifName = "output.gif";
+			if (outputGiven && outputFile.size() > 4 &&
+			    outputFile.compare(outputFile.size() - 4, 4, ".gif") == 0) {
+				gifName = outputFile;
+			}
+
+			// -y overwrites old files without asking
+			int step1 = std::system("ffmpeg -y -loglevel error -framerate 9 -i frame-%d.ppm -vf \"palettegen\" palette.png");
+			std::string makeGifCommand =
+			    "ffmpeg -y -loglevel error -framerate 9 -i frame-%d.ppm -i palette.png -lavfi \"paletteuse\" \"" + gifName + "\"";
+			int step2 = (step1 == 0) ? std::system(makeGifCommand.c_str()) : 1;
+			if (step1 != 0 || step2 != 0) {
+				std::cerr << "Error: ffmpeg could not make the GIF. The frames were kept.\n";
+				return 1;
+			}
+
+			// Clean up
+			for (int f = 0; f < 27; f++) {
+				std::remove(("frame-" + std::to_string(f) + ".ppm").c_str());
+			}
+			std::remove("palette.png");
+
         	auto ms2 = std::chrono::duration_cast<std::chrono::milliseconds>(
                       std::chrono::steady_clock::now() - start).count();
-        	std::cout << "GIF created in " << ms2 << "ms\n";
- 
+        	std::cout << "Saved " << gifName << " in " << ms2 << " ms\n";
+
     	} else {
            	auto start = std::chrono::steady_clock::now();
         	Renderer renderer(scene);
@@ -167,4 +200,5 @@ int main(int argc, char* argv[]) {
     }
     return 0;
 }
+
 
