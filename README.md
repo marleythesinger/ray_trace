@@ -38,7 +38,7 @@ If it says `command not found`, install Homebrew. It asks for your Mac password 
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-When it finishes, it may print **Next steps** with a couple of commands to run. Run those. On most newer Macs (M1, M2, M3, M4) they are:
+When it finishes, run those. 
 
 ```bash
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
