@@ -1,3 +1,4 @@
+
 #include <chrono>
 #include <exception>
 #include <cstdlib>
@@ -9,19 +10,19 @@
 #include "Renderer.hpp"
 #include "Scene.hpp"
 #include "Sphere.hpp"
-
+ 
 Scene buildCustomScene() {
     Scene scene;
-
-
+ 
+ 
     scene.addPlane(Vector(0, 0, 0), Vector(0, 0, 1), Color(200, 200, 200), 0.4);
     scene.addSphere(Vector(0.5, 0.6, 0.3), 0.3, Color(255, 165, 0), 0.2);
     scene.addSphere(Vector(0.1, 0.4, 0.12), 0.12, Color(128, 0, 255), 0.0);
     return scene;
 }
-
+ 
 namespace {
-
+ 
 void printUsage(const char* program) {
     std::cout
         << "Usage:\n"
@@ -30,16 +31,18 @@ void printUsage(const char* program) {
         << "  " << program << " --custom           render buildCustomScene() from main.cpp\n"
         << "\nOptions:\n"
         << "  -o, --output FILE   output image (default: output.ppm)\n"
+        << "  --spooky            render in the spooky alternate reality\n"
         << "  -h, --help          show this message\n";
 }
-
+ 
 }  // namespace
-
+ 
 int main(int argc, char* argv[]) {
     std::string sceneFile;
     std::string outputFile = "output.ppm";
     bool useCustom = false;
-
+    bool useSpooky = false;
+ 
     for (int k = 1; k < argc; ++k) {
         std::string arg = argv[k];
         if (arg == "-h" || arg == "--help") {
@@ -53,6 +56,8 @@ int main(int argc, char* argv[]) {
             outputFile = argv[++k];
         } else if (arg == "--custom") {
             useCustom = true;
+        } else if (arg == "--spooky") {
+            useSpooky = true;
         } else if (!arg.empty() && arg[0] == '-') {
             std::cerr << "Error: unknown option '" << arg << "'\n\n";
             printUsage(argv[0]);
@@ -64,7 +69,7 @@ int main(int argc, char* argv[]) {
             return 1;
         }
     }
-
+ 
     try {
     	Scene scene;
     	std::string gif;
@@ -81,7 +86,11 @@ int main(int argc, char* argv[]) {
             scene = Scene::defaultScene();
             description = "ready-to-render scene";
         }
-
+ 
+        if (useSpooky) {
+            scene.spooky = true;
+        }
+ 
         std::cout << "Rendering " << description << " (" << scene.width << "x" << scene.height
                   << ", " << scene.getShapes().size() << " shapes)...\n";
     	if (gif == "gif") {
@@ -97,7 +106,7 @@ int main(int argc, char* argv[]) {
 				fileName << "frame-" << currFrame << ".ppm"; // setw to make it 2 length int and fill 0 to fill it with 0s if not
 				Renderer::writePPM(fileName.str(), pixels, scene.width, scene.height);
 			}
-
+ 
 			auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                       std::chrono::steady_clock::now() - start).count();
 			std::cout << "Saved 27 frames in " << ms << "ms\n";
@@ -106,7 +115,7 @@ int main(int argc, char* argv[]) {
         	auto ms2 = std::chrono::duration_cast<std::chrono::milliseconds>(
                       std::chrono::steady_clock::now() - start).count();
         	std::cout << "GIF created in " << ms2 << "ms\n";
-
+ 
     	} else {
            	auto start = std::chrono::steady_clock::now();
         	Renderer renderer(scene);
@@ -114,7 +123,7 @@ int main(int argc, char* argv[]) {
         	Renderer::writePPM(outputFile, pixels, scene.width, scene.height);
         	auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                       std::chrono::steady_clock::now() - start).count();
-
+ 
         	std::cout << "Saved " << outputFile << " in " << ms << " ms\n";
     	}
     } catch (const std::exception& e) {
@@ -123,4 +132,3 @@ int main(int argc, char* argv[]) {
     }
     return 0;
 }
-
