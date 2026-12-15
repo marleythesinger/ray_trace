@@ -110,7 +110,11 @@ xdg-open output.ppm
 
 ---
 
-## Step 4: Make your own scene!
+## GIF file!
+
+When you render your scene, type "gif" into terminal when prompted and the program will render a short GIF of the camera panning the scene rather than a still image. If you type anything aside from "gif", the program will create a single output image as usual.
+
+## Make your own scene!
 
 There are two ways you can do this.
 

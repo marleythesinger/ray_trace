@@ -29,7 +29,7 @@ bool Renderer::inShadow(const Vector& point, const Vector& toLight, double light
 Color Renderer::trace(const Ray& ray, int depth) const {
     if (scene.spooky) {
         return traceSpooky(ray, depth); //spooky time 
-        
+    }
     Hit hit = scene.closestHit(ray);
     if (!hit.found()) {
         return scene.background;
@@ -141,10 +141,9 @@ Color Renderer::traceSpooky(const Ray& ray, int depth) const {
     result = (1.0 - fog) * result + fog * night;
 
     return result;
-}
+} 
 
-void Renderer::writePPM(const std::string& path, const std::vector<Color>& pixels,
-                        int width, int height) {
+void Renderer::writePPM(const std::string& path, const std::vector<Color>& pixels, int width, int height) {
     std::ofstream out(path, std::ios::binary);
     if (!out) {
         throw std::runtime_error("could not open '" + path + "' for writing");
@@ -157,4 +156,4 @@ void Renderer::writePPM(const std::string& path, const std::vector<Color>& pixel
     if (!out) {
         throw std::runtime_error("failed while writing '" + path + "'");
     }
-}
+} 

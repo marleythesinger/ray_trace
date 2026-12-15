@@ -1,5 +1,6 @@
 #include <chrono>
 #include <exception>
+#include <cstdlib>
 #include <iostream>
 #include <string>
 #include <sstream>
@@ -89,18 +90,23 @@ int main(int argc, char* argv[]) {
 			int currFrame;
 			auto start = std::chrono::steady_clock::now();
 			for (currFrame = 0; currFrame < 27; currFrame++){
-				scene.camera.position = camera1;
+				scene.camera.position = Vector(camera1.x, camera1.y + (0.03 * currFrame), camera1.z + (0.001 * currFrame));
 	
 				Renderer renderer(scene);
 				auto pixels = renderer.render();
 				std::ostringstream fileName;
-				fileName << "frame." << std::setw(4) << std::setfill('0') << currFrame << ".ppm"; // setw to make it 4 length int and fill 0 to fill it with 0s if not
+				fileName << "frame-" << currFrame << ".ppm"; // setw to make it 2 length int and fill 0 to fill it with 0s if not
 				Renderer::writePPM(fileName.str(), pixels, scene.width, scene.height);
 			}
 
 			auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                       std::chrono::steady_clock::now() - start).count();
 			std::cout << "Saved 27 frames in " << ms << "ms\n";
+			std::system("ffmpeg -framerate 9 -i frame-%d.ppm -vf \"palettegen\" palette.png");
+        	std::system("ffmpeg -framerate 9 -i frame-%d.ppm -i palette.png -lavfi \"paletteuse\" output.gif"); // should run commands in terminal
+        	auto ms2 = std::chrono::duration_cast<std::chrono::milliseconds>(
+                      std::chrono::steady_clock::now() - start).count();
+        	std::cout << "GIF created in " << ms2 << "ms\n";
 
     	} else {
            	auto start = std::chrono::steady_clock::now();
