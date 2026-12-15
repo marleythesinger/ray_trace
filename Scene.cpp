@@ -118,6 +118,23 @@ Scene Scene::loadFromFile(const std::string& path) {
         } else if (keyword == "background") {
             auto v = readNumbers(in, 3, keyword, lineNumber);
             scene.background = Color(v[0], v[1], v[2]);
+        } else if (keyword == "spooky") {
+            // "spooky" alone turns it on; "spooky 0" / "spooky 1" also work
+            std::string rest;
+            if (in >> rest) {
+                scene.spooky = (rest != "0");
+            } else {
+                scene.spooky = true;
+            }
+        } else if (keyword == "spooky_shadow") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.spookyShadow = Color(v[0], v[1], v[2]);
+        } else if (keyword == "spooky_sky") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.spookySky = Color(v[0], v[1], v[2]);
+        } else if (keyword == "spooky_edge") {
+            auto v = readNumbers(in, 3, keyword, lineNumber);
+            scene.spookyEdge = Color(v[0], v[1], v[2]);
         } else if (keyword == "sphere") {
             //sphere
             auto v = readNumbers(in, 8, keyword, lineNumber);
@@ -141,4 +158,3 @@ Scene Scene::loadFromFile(const std::string& path) {
 
     return scene;
 }
-
