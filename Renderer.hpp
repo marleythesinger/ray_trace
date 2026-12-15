@@ -30,4 +30,6 @@ private:
 
     /// ==True, then something blocks the path from 'point' to the light.
     bool inShadow(const Vector& point, const Vector& toLight, double lightDistance) const;
+     //when spooky == True, we follow the lighting rules 
+    Color traceSpooky(const Ray& ray, int depth) const;
 };
