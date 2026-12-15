@@ -27,6 +27,9 @@ bool Renderer::inShadow(const Vector& point, const Vector& toLight, double light
 }
 
 Color Renderer::trace(const Ray& ray, int depth) const {
+    if (scene.spooky) {
+        return traceSpooky(ray, depth); //spooky time 
+        
     Hit hit = scene.closestHit(ray);
     if (!hit.found()) {
         return scene.background;
@@ -72,6 +75,17 @@ Color Renderer::trace(const Ray& ray, int depth) const {
 
     return result;
 }
+
+Color Renderer::traceSpooky(const Ray& ray, int depth) const {
+
+    const Color& night = scene.spookySky; 
+    const Color& ghostOrange = scene.spookyShadow; 
+    const Color& ghostPurple = scene.spookyEdge; 
+
+    Hit hit = scene.closestHit(ray); 
+    if (!hit.found()) {
+        return night;
+    }
 
 void Renderer::writePPM(const std::string& path, const std::vector<Color>& pixels,
                         int width, int height) {
