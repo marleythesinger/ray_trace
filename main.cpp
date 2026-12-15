@@ -29,6 +29,7 @@ void printUsage(const char* program) {
         << "  " << program << " --custom           render buildCustomScene() from main.cpp\n"
         << "\nOptions:\n"
         << "  -o, --output FILE   output image (default: output.ppm)\n"
+        << "  --spooky            render in the spooky alternate reality\n"
         << "  -h, --help          show this message\n";
 }
 
@@ -38,6 +39,7 @@ int main(int argc, char* argv[]) {
     std::string sceneFile;
     std::string outputFile = "output.ppm";
     bool useCustom = false;
+    bool useSpooky = false;
 
     for (int k = 1; k < argc; ++k) {
         std::string arg = argv[k];
@@ -52,6 +54,8 @@ int main(int argc, char* argv[]) {
             outputFile = argv[++k];
         } else if (arg == "--custom") {
             useCustom = true;
+        } else if (arg == "--spooky") {
+            useSpooky = true;
         } else if (!arg.empty() && arg[0] == '-') {
             std::cerr << "Error: unknown option '" << arg << "'\n\n";
             printUsage(argv[0]);
@@ -76,6 +80,13 @@ int main(int argc, char* argv[]) {
         } else {
             scene = Scene::defaultScene();
             description = "ready-to-render scene";
+        }
+
+        if (useSpooky) {
+            scene.spooky = true;
+        }
+        if (scene.spooky) {
+            description += ", spooky mode";
         }
 
         std::cout << "Rendering " << description << " (" << scene.width << "x" << scene.height
