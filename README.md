@@ -112,7 +112,11 @@ xdg-open output.ppm
 
 ## GIF file!
 
-When you render your scene, type "gif" into terminal when prompted and the program will render a short GIF of the camera panning the scene rather than a still image. If you type anything aside from "gif", the program will create a single output image as usual.
+When you render your scene, type "gif" into terminal when prompted and the program will render a short GIF of the camera panning the scene rather than a still image. If you type anything aside from "gif", the program will create a single output image as usual. Open the GIF file by typing 
+
+```bash
+open output.gif
+```
 
 ## Make your own scene!
 
