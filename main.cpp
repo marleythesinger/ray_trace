@@ -2,7 +2,8 @@
 #include <exception>
 #include <iostream>
 #include <string>
-
+#include <sstream>
+#include <iomanip>
 #include "Plane.hpp"
 #include "Renderer.hpp"
 #include "Scene.hpp"
@@ -29,7 +30,6 @@ void printUsage(const char* program) {
         << "  " << program << " --custom           render buildCustomScene() from main.cpp\n"
         << "\nOptions:\n"
         << "  -o, --output FILE   output image (default: output.ppm)\n"
-        << "  --spooky            render in the spooky alternate reality\n"
         << "  -h, --help          show this message\n";
 }
 
@@ -39,7 +39,6 @@ int main(int argc, char* argv[]) {
     std::string sceneFile;
     std::string outputFile = "output.ppm";
     bool useCustom = false;
-    bool useSpooky = false;
 
     for (int k = 1; k < argc; ++k) {
         std::string arg = argv[k];
@@ -54,8 +53,6 @@ int main(int argc, char* argv[]) {
             outputFile = argv[++k];
         } else if (arg == "--custom") {
             useCustom = true;
-        } else if (arg == "--spooky") {
-            useSpooky = true;
         } else if (!arg.empty() && arg[0] == '-') {
             std::cerr << "Error: unknown option '" << arg << "'\n\n";
             printUsage(argv[0]);
@@ -69,8 +66,11 @@ int main(int argc, char* argv[]) {
     }
 
     try {
-        Scene scene;
-        std::string description;
+    	Scene scene;
+    	std::string gif;
+    	std::cout << "Type 'gif' if you want a gif: ";
+    	std::cin >> gif;
+    	std::string description;
         if (useCustom) {
             scene = buildCustomScene();
             description = "custom scene from main.cpp";
@@ -82,27 +82,40 @@ int main(int argc, char* argv[]) {
             description = "ready-to-render scene";
         }
 
-        if (useSpooky) {
-            scene.spooky = true;
-        }
-        if (scene.spooky) {
-            description += ", spooky mode";
-        }
-
         std::cout << "Rendering " << description << " (" << scene.width << "x" << scene.height
                   << ", " << scene.getShapes().size() << " shapes)...\n";
+    	if (gif == "gif") {
+    		const Vector camera1 = scene.camera.position; // og camera position
+			int currFrame;
+			auto start = std::chrono::steady_clock::now();
+			for (currFrame = 0; currFrame < 27; currFrame++){
+				scene.camera.position = camera1;
+	
+				Renderer renderer(scene);
+				auto pixels = renderer.render();
+				std::ostringstream fileName;
+				fileName << "frame." << std::setw(4) << std::setfill('0') << currFrame << ".ppm"; // setw to make it 4 length int and fill 0 to fill it with 0s if not
+				Renderer::writePPM(fileName.str(), pixels, scene.width, scene.height);
+			}
 
-        auto start = std::chrono::steady_clock::now();
-        Renderer renderer(scene);
-        auto pixels = renderer.render();
-        Renderer::writePPM(outputFile, pixels, scene.width, scene.height);
-        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+			auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                      std::chrono::steady_clock::now() - start).count();
+			std::cout << "Saved 27 frames in " << ms << "ms\n";
+
+    	} else {
+           	auto start = std::chrono::steady_clock::now();
+        	Renderer renderer(scene);
+        	auto pixels = renderer.render();
+        	Renderer::writePPM(outputFile, pixels, scene.width, scene.height);
+        	auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                       std::chrono::steady_clock::now() - start).count();
 
-        std::cout << "Saved " << outputFile << " in " << ms << " ms\n";
+        	std::cout << "Saved " << outputFile << " in " << ms << " ms\n";
+    	}
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << "\n";
         return 1;
     }
     return 0;
 }
+
