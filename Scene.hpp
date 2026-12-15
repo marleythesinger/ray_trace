@@ -33,11 +33,41 @@ public:
   int maxReflections = 6;
   Color background{135, 206, 235};
 
-  // Spooky alternate reality
+  // Spooky
   bool spooky = false;
-  Color spookyShadow{166, 73, 5};  // color that shadows glow in spooky mode
-  Color spookySky{15, 5, 25};      // night sky and fog color in spooky mode
-  Color spookyEdge{36, 8, 66};     // ghost outline color in spooky mode
+  Color spookyShadow{166, 73, 5};  
+  Color spookySky{15, 5, 25};      
+  Color spookyEdge{36, 8, 66};     
+
+  // Christmas 
+  bool christmas = false;
+  Color christmasSky{8, 16, 40};       
+  Color christmasRed{255, 40, 40};     
+  Color christmasGreen{40, 220, 90};   
+
+  // Birthday
+  bool birthday = false;
+  Color birthdaySky{255, 190, 215};     
+  Color birthdayShadow{200, 110, 170};  
+  Color birthdayFrosting{255, 255, 255};
+
+  // New Year's 
+  bool newyear = false;
+  Color newyearSky{8, 8, 30};          
+  Color newyearGold{255, 205, 100};   
+  Color newyearFirework{255, 70, 170}; 
+
+  // Chinese New Year 
+  bool chineseNewYear = false;
+  Color cnySky{25, 8, 12};        
+  Color cnyRed{220, 25, 30};      
+  Color cnyGold{255, 195, 60};    
+
+  // Valentine's 
+  bool valentine = false;
+  Color valentineSky{70, 30, 110};      
+  Color valentineSunset{255, 140, 120}; 
+  Color valentineHeart{255, 225, 150};  
 
   // Finally we can add the shapes we've been working so hard on
   Shape& addSphere(const Vector& center, double radius, const Color& color, double reflectivity);
